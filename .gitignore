@@ -10,3 +10,4 @@ artifacts/
 .env
 *.pem
 id_rsa
+_to_delete/
