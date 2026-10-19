@@ -1,0 +1,5 @@
+title: Synthetic walk
+summary: A short public-domain-style example with no private names.
+beats:
+  1. A red train passes a wooden fence.
+  2. Steam drifts across the platform.

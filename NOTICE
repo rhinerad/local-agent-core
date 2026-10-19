@@ -1,0 +1,16 @@
+local-agent-core
+================
+
+This tree is original example code extracted as patterns, not a dump of a
+private working project. It does not vendor third-party messenger, radio, or
+diffusion backends.
+
+Optional external products an operator might already run:
+
+- A local OpenAI-compatible or Ollama daemon for structured tool calling.
+- A local diffusion backend such as ComfyUI, treated only as an occupied port.
+- A paired identity transport. This repo reimplements a default-deny gate only.
+  It does not include Sideband, Reticulum, or LXMF source.
+
+Do not copy private media, prompts, workflow JSON, weight files, or device
+identities into this repository.

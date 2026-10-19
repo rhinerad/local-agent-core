@@ -1,0 +1,4 @@
+title: Second synthetic clip
+summary: Another harmless fixture used only to prove corpus hashing.
+beats:
+  1. Clouds move over a hillside.

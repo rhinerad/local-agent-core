@@ -1,0 +1,5 @@
+WRAPPER
+title: Should fail
+summary: First line is a wrapper marker used as a synthetic negative control.
+beats:
+  1. Nothing private here.
