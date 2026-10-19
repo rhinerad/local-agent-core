@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "local-agent-core"
 version = "0.1.0"
-description = "Public-safe patterns for a localhost agent: tool loop, whitelist, preflight, eval harness."
+description = "Security and control patterns for a localhost agent: allowlist, approval gates, sandbox, quarantine, audit log."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

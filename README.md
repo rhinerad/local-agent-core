@@ -1,15 +1,12 @@
 # local-agent-core
 
-Public-safe **patterns** for a localhost assistant:
+I run a local AI assistant on my own Windows PC: a chat agent that calls
+tools, works with files, and shares one GPU with image and video generation.
+This repo holds the security and control parts of that agent, rewritten as
+small standalone Python modules with unit tests.
 
-- structured tool calling with a legacy text fallback
-- a fixed tool whitelist and workspace path sandbox
-- loopback-only GPU-backend preflight
-- paired-identity default-deny (no vendor messenger source)
-- an evaluation harness that emits hashes and counts, never fixture text
-
-This is **not** a dump of a private production tree. It contains synthetic
-fixtures only.
+It is **not** a dump of my private project. Paths, hosts and secrets are
+replaced with environment variables, and all test data is synthetic.
 
 ## Claim language
 
@@ -18,6 +15,53 @@ fixtures only.
 | implemented and locally tested | Covered by `python -m unittest` in this repository |
 | experimental | Radio mesh reliability is not implemented here |
 | in progress | Custom phone packaging is not in this repository |
+
+"Tested" means the unit tests in `tests/` pass on my machine. It does not
+mean the code has had an outside security review.
+
+## What is implemented and tested
+
+| Module | What it does |
+|---|---|
+| `tool_guard` | Fixed allowlist of tool names and arguments, plus a path check that keeps file access inside one workspace. A JSON schema alone never authorizes a call |
+| `tool_loop` | Runs structured tool calls, with a legacy text fallback, through the allowlist |
+| `transport_gate` | Paired-identity default-deny: unpaired callers are refused, and paired remote callers are still denied tools that touch local files, apps, or the GPU |
+| `preflight` | Loopback-only check that a GPU backend is not already busy before starting work |
+| `gpu_gate` | One-time human approval before the agent loads a model on the GPU. Default mode is "ask". An approval covers one workload key and is used up by one load |
+| `file_edit_gate` | Approval for a file edit is bound to sha256(path + exact new content). Approving one change cannot be reused for a different change or a different file, and each approval works once |
+| `sandbox_guard` / `sandbox_runner` | Runs a Python snippet in a child interpreter with no network, no new processes, no native library loading, and file access limited to its own run folder. Uses Python audit hooks. See the limits below |
+| `quarantine` | Downloads are stored by sha256 and held. They can only be copied out after a named person approves them, and the hash is checked again on release. Every state change is appended to a log |
+| `audit_log` | Append-only JSONL log of tool calls. Arguments are stored as names, a hash, and size, not raw content. Paths, emails, and credential-looking strings are redacted |
+| `mcp_client` / `comfy_fallback` | My small MCP client for the open-source `comfyui-mcp` server (started with `npx`). Here it is only a fallback for two checks: whether the ComfyUI queue is idle, and freeing VRAM. Plain HTTP to the loopback ComfyUI API comes first, and these calls never start the MCP server themselves |
+| `eval_harness` | Scores prompt files and reports only hashes and counts, never the text |
+| `audit` | Secret and absolute-path scanner I run before every push |
+| `avatar_motion_tool`, `video_finish_tool` | Schema-checked wrappers around external command-line tools, configured by environment variables |
+
+Docs:
+
+- [`docs/agent-deny-rules.md`](docs/agent-deny-rules.md): the kinds of commands
+  I block for AI coding agents (credential files, deletes, downloads, risky git)
+- [`docs/threat-model.md`](docs/threat-model.md), [`docs/architecture.md`](docs/architecture.md),
+  and the ADRs in `docs/adr/`
+
+## Limits and what is not here
+
+- **The sandbox is in-process.** Python audit hooks block the normal ways to
+  open files, start processes, and open sockets, and the tests check each of
+  those. A script that gets native code running could get around it. In my
+  private setup the child also runs in a Windows job object at low integrity;
+  that OS layer is not in this repo.
+- **The audit log is append-only by how it is written,** not by the OS.
+  Anyone with write access to the file can still edit it.
+- **The gates store state in local JSON files.** They protect against the
+  agent acting without approval. They do not protect against another program
+  running as the same user and editing those files.
+- **I wrote an MCP client, not an MCP server.** The server is the third-party
+  `comfyui-mcp` package.
+- No encryption at rest, no backup or restore testing, and no transport
+  security beyond loopback-only binding is implemented or claimed here.
+- Phone access and radio mesh transport are not in this repo (see the claim
+  table above).
 
 ## Quick start
 
@@ -29,7 +73,10 @@ python -m local_agent_core.audit --dir .
 
 On PowerShell, use `$env:PYTHONPATH = "src"` for the current shell instead.
 Alternatively, install the package into an isolated environment before running
-the commands.
+the commands. Python 3.11 or newer, standard library only.
+
+The MCP client tests use a small stand-in server in `tests/fixtures/`, so they
+do not need Node.js or ComfyUI.
 
 ## What this repo will not do
 
