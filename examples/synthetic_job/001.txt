@@ -1,0 +1,4 @@
+title: Example job 001
+summary: Numbered synthetic prompt for a future guarded batch runner.
+beats:
+  1. A lighthouse flashes once.
