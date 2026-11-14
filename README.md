@@ -8,6 +8,21 @@ small standalone Python modules with unit tests.
 It is **not** a dump of my private project. Paths, hosts and secrets are
 replaced with environment variables, and all test data is synthetic.
 
+## Where these modules sit
+
+![How the local agent works](docs/visuals/local-agent-architecture.png)
+
+Every request passes safety gates, then a bounded loop where the router picks a
+GPU or CPU model each hop and the model can only call allowlisted tools. The
+modules in this repo are those gates and guards: `tool_guard` and `tool_loop`
+are the tool step, `gpu_gate` and `preflight` are the GPU permission check,
+`transport_gate` is the phone bridge, and `sandbox_runner` is `run_code`.
+
+![Local agent harness](docs/visuals/local-agent-harness.png)
+
+The full working project, with the router, GUI, worker farm and video
+pipelines, is in [LocalAIproject](https://github.com/rhinerad/LocalAIproject).
+
 ## Claim language
 
 | Label | Meaning here |
