@@ -2,11 +2,12 @@
 
 I run a local AI assistant on my own Windows PC: a chat agent that calls
 tools, works with files, and shares one GPU with image and video generation.
-This repo holds the security and control parts of that agent, rewritten as
-small standalone Python modules with unit tests.
+This repo has two parts:
 
-It is **not** a dump of my private project. Paths, hosts and secrets are
-replaced with environment variables, and all test data is synthetic.
+| Folder | What it is |
+|---|---|
+| [`src/local_agent_core/`](src/local_agent_core/) | The security and control parts of the agent, rewritten as small standalone Python modules. Paths, hosts and secrets are environment variables, test data is synthetic, and all 89 tests pass on any OS |
+| [`agent/`](agent/) | The full agent as it runs on my PC today: router, tools, GUI server, memory, worker farm, phone bridge, model gateway, and about 2,000 unit tests. Windows-first, with default paths for my machine |
 
 ## Where these modules sit
 
@@ -20,8 +21,28 @@ are the tool step, `gpu_gate` and `preflight` are the GPU permission check,
 
 ![Local agent harness](docs/visuals/local-agent-harness.png)
 
-The full working project, with the router, GUI, worker farm and video
-pipelines, is in [LocalAIproject](https://github.com/rhinerad/LocalAIproject).
+## The full agent (`agent/`)
+
+| Area | Where |
+|---|---|
+| Agent loop | `agent/local_agent/agent.py`, `router.py`, `tools.py`: hop-capped tool loop, stuck-loop guard, per-hop GPU/CPU model routing |
+| GPU safety | GPU permission gate, render-busy detection (queue, VRAM, ComfyUI port), model eviction, thermal guard (`agent/work/thermal_guard.py`) |
+| Sandbox | `run_code` in a per-run folder with audit hooks, plus a Windows job object at low integrity (`sandbox_os.py`) |
+| Phone bridge | Sideband/Reticulum (`lxmf_agent.py`) and an edge gateway with mutual TLS; paired identities, default-deny |
+| Worker farm | `agent/local_agent/worker_farm/`: a Mac worker over Redis + Celery and WireGuard; its results are treated as untrusted text |
+| Model gateway | `agent/model_gateway/`: optional plan-only cloud assist behind the same router seam, off unless switched on |
+| Prompt tuning | DSPy optimizers and evaluation harnesses (`dspy_optimizer.py`, `dspy_orchestrator.py`, `gvd_qa/`) |
+
+Run its tests from `agent/` with `python -m pytest local_agent model_gateway`.
+On Linux about 2,000 pass. The roughly 70 that fail need Windows, my GPU, or
+files that only exist on my PC (for example the full project changelog that
+one retrieval test indexes).
+
+Left out on purpose: chat history, uploads, the agent's memory of me, logs,
+the phone bridge's keys, and my model-editing experiments.
+
+The working tree with the video pipelines and the full history is in
+[LocalAIproject](https://github.com/rhinerad/LocalAIproject).
 The home security lab these modules run inside, with its AI alert assistant
 and sandboxed change pipeline, is in [Home-SOC-](https://github.com/rhinerad/Home-SOC-).
 

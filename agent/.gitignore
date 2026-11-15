@@ -1,0 +1,14 @@
+# Operator-local state: never committed
+local_agent/memory.json
+local_agent/OPERATING_MEMORY.md
+local_agent/chats/
+local_agent/uploads/
+local_agent/render_jobs/
+local_agent/runtime/
+local_agent/rns_wifi/
+local_agent/media_queue/
+local_agent/feedback_store/
+local_agent/knowledge/*.json
+logs/
+*.log
+.env*

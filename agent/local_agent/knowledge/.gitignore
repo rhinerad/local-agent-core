@@ -1,0 +1,6 @@
+traces.db
+traces.db-wal
+traces.db-shm
+retrieval_index.json
+retrieval_embeddings.json
+EQUAL_SHARES_REFERENCE.md
