@@ -22,6 +22,8 @@ are the tool step, `gpu_gate` and `preflight` are the GPU permission check,
 
 The full working project, with the router, GUI, worker farm and video
 pipelines, is in [LocalAIproject](https://github.com/rhinerad/LocalAIproject).
+The home security lab these modules run inside, with its AI alert assistant
+and sandboxed change pipeline, is in [Home-SOC-](https://github.com/rhinerad/Home-SOC-).
 
 ## Claim language
 
