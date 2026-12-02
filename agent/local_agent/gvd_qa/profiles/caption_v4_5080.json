@@ -1,7 +1,7 @@
 {
   "profile_id": "caption_v4_5080_smoke_20260921",
   "runtime": "llama.cpp",
-  "model": "qwen25-vl-nsfw-caption:v4-q4_k_m",
+  "model": "qwen25-vl-caption:v4-q4_k_m",
   "host": "127.0.0.1:11436",
   "gpu": "NVIDIA GeForce RTX 5080",
   "peak_gpu_mib": 10888,

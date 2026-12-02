@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 import generalized_video_director as gvd
 import dspy_orchestrator as orch
 
-OUT_JSON = Path(r"A:\Users\rhine\.grok\long-running-background-tasks\gvd_b01_vhs_aesthetic_validation.json")
+OUT_JSON = Path(r"C:\Users\you\.grok\long-running-background-tasks\gvd_b01_vhs_aesthetic_validation.json")
 
 
 def still_metrics(start: Path, end: Path) -> dict:
@@ -55,9 +55,9 @@ def still_metrics(start: Path, end: Path) -> dict:
 
 def find_latest_b01_stills(after_ts: float) -> dict:
     roots = [
-        Path(r"A:\Users\rhine\ComfyUI-Shared\output\dspy_opt"),
+        Path(r"C:\Users\you\ComfyUI-Shared\output\dspy_opt"),
         HERE / "runtime" / "dspy_opt",
-        Path(r"A:\Users\rhine\ComfyUI-Shared\output"),
+        Path(r"C:\Users\you\ComfyUI-Shared\output"),
     ]
     starts: list[Path] = []
     for root in roots:

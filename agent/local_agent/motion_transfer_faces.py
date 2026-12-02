@@ -25,7 +25,7 @@ import json
 import sys
 from pathlib import Path
 
-COMFY_ROOT = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI")
+COMFY_ROOT = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI")
 INSIGHTFACE_ROOT = COMFY_ROOT / "models" / "insightface"
 PACK = INSIGHTFACE_ROOT / "models" / "buffalo_l"
 CROP_SCALE = 1.75

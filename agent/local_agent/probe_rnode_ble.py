@@ -118,7 +118,7 @@ async def probe(address: str) -> dict[str, object]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--address", default="3C:0F:02:EC:0A:65", help="Paired PC-side RNode BLE address")
+    parser.add_argument("--address", default="00:11:22:33:44:55", help="Paired PC-side RNode BLE address")
     args = parser.parse_args()
     print(json.dumps(asyncio.run(probe(args.address)), indent=2))
     return 0

@@ -164,7 +164,7 @@ class MediaAnalysisTests(unittest.TestCase):
             self.assertIn("reason", value)
 
     def test_qwen25_vl_is_the_primary_and_action_model(self):
-        self.assertEqual("qwen25-vl-nsfw-caption:v4-q4_k_m",
+        self.assertEqual("qwen25-vl-caption:v4-q4_k_m",
                          caps._TIER_DEFS[0]["models"][0])
         self.assertEqual(8000, caps._TIER_DEFS[0]["vram_need_mb"])
         with patch.object(caps, "_models", return_value=[caps.QWEN25_VL_MODEL]), \
@@ -272,7 +272,7 @@ class MediaAnalysisTests(unittest.TestCase):
                 state.write_text(original, encoding="utf-8")
 
     def test_qwen25_modelfile_pairs_base_and_matching_projector(self):
-        text = (HERE / "Modelfile.qwen25-vl-nsfw-caption").read_text(encoding="utf-8")
+        text = (HERE / "Modelfile.qwen25-vl-caption").read_text(encoding="utf-8")
         self.assertIn(str(caps.QWEN25_VL_GGUF), text)
         self.assertIn(str(caps.QWEN25_VL_MMPROJ), text)
         self.assertEqual(2, sum(1 for line in text.splitlines()
@@ -378,7 +378,7 @@ class MediaAnalysisTests(unittest.TestCase):
         self.assertIn("cannot determine", data["limitations"])
 
     def test_inline_video_prompt_is_found(self):
-        sample = Path(r"A:\Users\rhine\ComfyUI-Shared\output\video\good audio\17.mp4")
+        sample = Path(r"C:\Users\you\ComfyUI-Shared\output\video\good audio\17.mp4")
         if not sample.is_file():
             self.skipTest(f"missing proven-good sample {sample}")
         data = json.loads(tools.call("read_video_metadata", {"path": str(sample)}))

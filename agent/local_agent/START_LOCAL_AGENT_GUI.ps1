@@ -30,7 +30,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Ollama = 'A:\Users\rhine\AppData\Local\Programs\Ollama\ollama.exe'
+$Ollama = 'C:\Users\you\AppData\Local\Programs\Ollama\ollama.exe'
 # Launcher-written logs (Ollama servers, media watcher, server crash
 # tracebacks) live under runtime\launcher, which git ignores. Writing them
 # next to the code left tracked log files modified after every launch.

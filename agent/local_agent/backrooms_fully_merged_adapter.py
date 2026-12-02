@@ -10,7 +10,7 @@ import re
 from backrooms_prompt_adapter import staticize_still_shot
 
 LORA_NAME = "BacHal_(Background)_(SDXL)_(AD).safetensors"
-LORA_PATH_HINT = r"A:\Users\rhine\ComfyUI-Shared\models\loras\BacHal_(Background)*(SDXL)*(AD).safetensors"
+LORA_PATH_HINT = r"C:\Users\you\ComfyUI-Shared\models\loras\BacHal_(Background)*(SDXL)*(AD).safetensors"
 
 _UNI_NEG_RE = re.compile(
     r"Universal negative prompt \(append to every still and video prompt\):\s*(.+?)(?=\nUniversal continuity|\nUniversal overall|\nSECTION|\Z)",

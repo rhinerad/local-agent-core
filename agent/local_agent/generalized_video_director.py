@@ -47,7 +47,7 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_MOCK_SAVE = (
     HERE.parent / "models" / "dspy_compiled" / "generalized_video_director_mipro_mock.json"
 )
-EXACT_VLM_MODEL = "qwen25-vl-nsfw-caption:v4-q4_k_m"
+EXACT_VLM_MODEL = "qwen25-vl-caption:v4-q4_k_m"
 EXACT_VLM_RUNTIME = "llama.cpp"
 
 # Last metric dict. MIPROv2 only sees the float; tests and logs read this.

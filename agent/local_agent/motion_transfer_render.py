@@ -75,7 +75,7 @@ FD_DENOISE, FD_GUIDE, FD_MAX = 0.5, 384, 512
 FACEID_LORA, FACEID_V2 = 0.6, 1.0
 FACEID_FILES = (("ipadapter", "ip-adapter-faceid-plusv2_sdxl.bin"),
                 ("loras", "ip-adapter-faceid-plusv2_sdxl_lora.safetensors"))
-INSIGHTFACE_PACK = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\models\insightface\models\buffalo_l")
+INSIGHTFACE_PACK = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\models\insightface\models\buffalo_l")
 SIZE_LANDSCAPE, SIZE_PORTRAIT = (768, 448), (448, 768)
 MEASURED_SIZES = {SIZE_LANDSCAPE}
 DEFAULT_FPS = 8

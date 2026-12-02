@@ -7,6 +7,7 @@ and http://127.0.0.1:8744 for admin inject/revoke. Does not use Termux.
 from __future__ import annotations
 
 import json
+import os
 import ssl
 import sqlite3
 import sys
@@ -153,9 +154,10 @@ def main() -> int:
     data_dir = repo / "local_agent" / "edge_gateway" / "runtime"
     tmp = data_dir / "independent_test_client"
     tmp.mkdir(parents=True, exist_ok=True)
-    listen_log = Path(
-        r"A:\Users\rhine\.grok\sessions\A%3A%5CUsers%5Crhine\01a06ffb-45e9-7550-b95e-0340db61e68c\terminal\call-c5996607-ecb7-4b8b-a5e0-fa30e08b67a5-206.log"
-    )
+    listen_log = Path(os.environ.get(
+        "EDGE_GATEWAY_LISTEN_LOG",
+        str(data_dir / "listen.log"),
+    ))
     log_offset = listen_log.stat().st_size if listen_log.is_file() else 0
 
     pid = int(sys.argv[1]) if len(sys.argv) > 1 else 46176

@@ -36,9 +36,9 @@ def still_delta(start: Path, end: Path) -> dict:
 
 def find_latest_b01_stills(after_ts: float) -> dict:
     roots = [
-        Path(r"A:\Users\rhine\ComfyUI-Shared\output\dspy_opt"),
+        Path(r"C:\Users\you\ComfyUI-Shared\output\dspy_opt"),
         HERE / "runtime" / "dspy_opt",
-        Path(r"A:\Users\rhine\ComfyUI-Shared\output"),
+        Path(r"C:\Users\you\ComfyUI-Shared\output"),
     ]
     starts: list[Path] = []
     for root in roots:
@@ -114,7 +114,7 @@ def main() -> int:
     scores = result.get("scores") or {}
     if isinstance(scores, dict):
         out["rationale"] = scores.get("rationale") or scores.get("motion_rationale")
-    out_path = Path(r"A:\Users\rhine\.grok\long-running-background-tasks\gvd_b01_flf_spatial_validation.json")
+    out_path = Path(r"C:\Users\you\.grok\long-running-background-tasks\gvd_b01_flf_spatial_validation.json")
     out_path.write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
     print(json.dumps(out, indent=2, default=str))
     print("WROTE", out_path)

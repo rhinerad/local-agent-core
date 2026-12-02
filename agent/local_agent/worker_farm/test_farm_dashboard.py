@@ -90,7 +90,7 @@ class BindHostRejectionTests(unittest.TestCase):
     def test_default_is_loopback_even_when_lan_candidates_exist(self) -> None:
         chosen = collect.resolve_bind_host(
             env_host=None,
-            candidates=["10.0.0.5", "192.168.50.208"],
+            candidates=["10.0.0.5", "192.168.1.208"],
         )
         self.assertEqual(chosen, "127.0.0.1")
         self.assertFalse(collect.is_forbidden_bind_host("127.0.0.1"))
@@ -100,11 +100,11 @@ class BindHostRejectionTests(unittest.TestCase):
         )
 
     def test_lan_opt_in_restores_explicit_lan_host(self) -> None:
-        self.assertFalse(collect.is_forbidden_bind_host("192.168.50.208"))
-        self.assertTrue(collect.is_acceptable_lan_ipv4("192.168.50.208"))
+        self.assertFalse(collect.is_forbidden_bind_host("192.168.1.208"))
+        self.assertTrue(collect.is_acceptable_lan_ipv4("192.168.1.208"))
         self.assertEqual(
-            collect.resolve_bind_host(env_host="192.168.50.208"),
-            "192.168.50.208",
+            collect.resolve_bind_host(env_host="192.168.1.208"),
+            "192.168.1.208",
         )
 
     def test_overlay_hub_opt_in(self) -> None:
@@ -134,7 +134,7 @@ class BindHostRejectionTests(unittest.TestCase):
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=2) as resp:
                 self.assertEqual(resp.read(), b"ok")
-            lan = "192.168.50.208"
+            lan = "192.168.1.208"
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             sock.settimeout(1.0)
             try:

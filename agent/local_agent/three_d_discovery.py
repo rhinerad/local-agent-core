@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-DEFAULT_SHARED_ROOT = Path(r"A:\Users\rhine\ComfyUI-Shared")
+DEFAULT_SHARED_ROOT = Path(r"C:\Users\you\ComfyUI-Shared")
 MODEL_MARKERS = {
     "trellis": ("TRELLIS", "trellis"),
     "hunyuan3d": ("hunyuan3d", "Hunyuan3D"),

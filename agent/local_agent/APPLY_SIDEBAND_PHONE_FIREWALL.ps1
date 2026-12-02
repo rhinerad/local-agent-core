@@ -1,8 +1,8 @@
 # One-time recovery rule for the currently paired phone on the home LAN.
 # This intentionally exposes only Reticulum TCP 4242 to this exact address.
 $ErrorActionPreference = 'Stop'
-$PhoneIp = '192.168.50.80'
-$RuleName = 'Equal Shares Sideband LXMF Phone 192.168.50.80'
+$PhoneIp = '192.168.1.80'
+$RuleName = 'Equal Shares Sideband LXMF Phone 192.168.1.80'
 
 [void][System.Net.IPAddress]::Parse($PhoneIp)
 $existing = Get-NetFirewallRule -DisplayName $RuleName -ErrorAction SilentlyContinue

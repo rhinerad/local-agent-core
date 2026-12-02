@@ -566,7 +566,7 @@ class NativeToolTests(unittest.TestCase):
                           side_effect=AssertionError("model must not run for list_dir")):
             reply = agent.answer([{
                 "role": "user",
-                "content": r"list the files in the folder C:\Users\rhine\tmp\notes",
+                "content": r"list the files in the folder C:\Users\you\tmp\notes",
             }])
 
         self.assertIn("ERROR", reply)
@@ -1314,10 +1314,10 @@ class NativeToolTests(unittest.TestCase):
                           ("validate_powerinfer_calibration", {"path": path})], calls)
 
     def test_fix_it_recovers_path_from_truncated_saved_tool_evidence(self):
-        path = (r"A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2"
+        path = (r"C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2"
                 r"\COMFYUI_STORY_HANDOFF_2026-08-09\powerinfer_project\approved_tasks.jsonl")
         truncated = (
-            '{   "valid": false,   "path": "A:\\\\Users\\\\rhine\\\\Documents\\\\Codex'
+            '{   "valid": false,   "path": "C:\\\\Users\\\\you\\\\Documents\\\\Codex'
             '\\\\2026-08-07\\\\referenced-chatgpt-conversation-this-is-an-2'
             '\\\\COMFYUI_STORY_HANDOFF_2026-08-09\\\\powerinfer_project'
             '\\\\approved_tasks.jsonl",   "reason": "line 1: expected JSON obj')

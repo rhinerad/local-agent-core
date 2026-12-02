@@ -558,7 +558,7 @@ class FarmCoreTests(unittest.TestCase):
         )
         for unsafe_url in (
             "redis://127.0.0.1:6379/0",
-            "redis://:pass@192.168.50.10:6379/0",
+            "redis://:pass@192.168.1.10:6379/0",
             "redis://:pass@localhost:6379/0",
             "rediss://:pass@127.0.0.1:6379/0",
             "redis://:pass@127.0.0.1:6379/9",
@@ -571,7 +571,7 @@ class FarmCoreTests(unittest.TestCase):
         # address, not at 127.0.0.1 (which isn't reachable from another
         # machine at all). This must be narrowly scoped to that one fixed
         # address, db 0 or 1 only -- not "any private IP" -- so the existing
-        # 192.168.50.10 rejection above must keep failing.
+        # 192.168.1.10 rejection above must keep failing.
         self.assertEqual("10.90.90.1", celery_app.FARM_TUNNEL_HUB_HOST)
         self.assertTrue(
             celery_app._is_authenticated_loopback_redis_url(
@@ -589,7 +589,7 @@ class FarmCoreTests(unittest.TestCase):
             "redis://:pass@10.90.90.1:6380/0",  # wrong port
             "rediss://:pass@10.90.90.1:6379/0",  # wrong scheme
             "redis://:pass@10.90.90.1:6379/9",  # unsupported db index
-            "redis://:pass@192.168.50.10:6379/0",  # still not a real LAN IP
+            "redis://:pass@192.168.1.10:6379/0",  # still not a real LAN IP
         ):
             self.assertFalse(celery_app._is_authenticated_loopback_redis_url(unsafe_url))
 

@@ -11,7 +11,7 @@ Get the agent working on the operator's phone over a **USB cable**, using
 experience while changing nothing about how the server is exposed.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 ## Why this approach is better than it sounds

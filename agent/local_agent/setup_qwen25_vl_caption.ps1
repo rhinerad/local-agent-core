@@ -6,19 +6,19 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Repo = 'mradermacher/Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF'
-$ModelRemoteName = 'Qwen2.5-VL-7B-NSFW-Caption-V4.Q4_K_M.gguf'
-$ProjectorRemoteName = 'Qwen2.5-VL-7B-NSFW-Caption-V4.mmproj-Q8_0.gguf'
-$ModelName = 'Qwen2.5-VL-7B-NSFW-Caption-V4.Q4_K_M.local.gguf'
-$ProjectorName = 'Qwen2.5-VL-7B-NSFW-Caption-V4.mmproj-Q8_0.local.gguf'
+$Repo = '<caption-vlm-gguf-repo>'
+$ModelRemoteName = 'Qwen2.5-VL-7B-Caption-V4.Q4_K_M.gguf'
+$ProjectorRemoteName = 'Qwen2.5-VL-7B-Caption-V4.mmproj-Q8_0.gguf'
+$ModelName = 'Qwen2.5-VL-7B-Caption-V4.Q4_K_M.local.gguf'
+$ProjectorName = 'Qwen2.5-VL-7B-Caption-V4.mmproj-Q8_0.local.gguf'
 $ModelBytes = 4684339808
 $ProjectorBytes = 732298784
 $ModelSha256 = 'e6987f2c5b227f1903d44a7766c119000e7a779b043f4ce6c426c39d76fa845d'
 $ProjectorSha256 = '470186df4f8ea3b3fed49482a382edf118e539d9b7074177c51266f00c8262c1'
-$TargetDir = 'A:\Users\rhine\ComfyUI-Shared\models\LLM\GGUF\mradermacher\Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF'
+$TargetDir = 'C:\Users\you\ComfyUI-Shared\models\LLM\GGUF\mradermacher\Qwen2.5-VL-7B-Caption-V4-GGUF'
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Modelfile = Join-Path $Here 'Modelfile.qwen25-vl-nsfw-caption'
-$Ollama = 'A:\Users\rhine\AppData\Local\Programs\Ollama\ollama.exe'
+$Modelfile = Join-Path $Here 'Modelfile.qwen25-vl-caption'
+$Ollama = 'C:\Users\you\AppData\Local\Programs\Ollama\ollama.exe'
 
 function Test-ModelFile([string]$Path, [Int64]$MinimumBytes) {
     return (Test-Path -LiteralPath $Path) -and ((Get-Item -LiteralPath $Path).Length -eq $MinimumBytes)
@@ -56,7 +56,7 @@ function Get-HuggingFaceFile([string]$RemoteName, [string]$Name, [Int64]$Minimum
     }
 }
 
-Write-Host 'Qwen2.5-VL NSFW Caption V4 local setup' -ForegroundColor Cyan
+Write-Host 'Qwen2.5-VL Caption V4 local setup' -ForegroundColor Cyan
 Write-Host 'Required download: about 5.33 GB (4.68 GB Q4_K_M model + 0.70 GB Q8_0 projector).' -ForegroundColor Yellow
 Write-Host "Target directory: $TargetDir"
 

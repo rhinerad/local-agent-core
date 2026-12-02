@@ -2,7 +2,7 @@
   "30": {
     "class_type": "VHS_LoadVideoPath",
     "inputs": {
-      "video": "A:\\Users\\rhine\\Documents\\Codex\\2026-08-07\\referenced-chatgpt-conversation-this-is-an-2\\COMFYUI_STORY_HANDOFF_2026-08-09\\local_agent\\runtime\\dspy_opt\\br24_C016_00001_aud.mp4",
+      "video": "C:\\Users\\you\\Documents\\Codex\\2026-08-07\\referenced-chatgpt-conversation-this-is-an-2\\COMFYUI_STORY_HANDOFF_2026-08-09\\local_agent\\runtime\\dspy_opt\\br24_C016_00001_aud.mp4",
       "force_rate": 8.0,
       "custom_width": 1280,
       "custom_height": 720,

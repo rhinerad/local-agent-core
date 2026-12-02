@@ -1,7 +1,7 @@
 """Queue judge_evaluation jobs for real local-agent chat transcripts.
 
 Per the operator's own explicit 2026-09-02 decision, real transcripts
-(including sensitive/NSFW content already present in local_agent/chats/) are
+(including sensitive content already present in local_agent/chats/) are
 allowed to reach any credentialed worker machine with no filtering -- see
 CHANGELOG/2026-09-02c_judge_evaluation_workflow.md. This script only reads
 already-saved local chat files and submits them to the `judge` queue; it

@@ -17,10 +17,10 @@ import mcp_client  # noqa: E402
 import router  # noqa: E402
 
 STANDALONE_PY = (
-    r"A:\Users\rhine\ComfyUI-Installs\Rockernow\standalone-env\python.exe"
+    r"C:\Users\you\ComfyUI-Installs\Rockernow\standalone-env\python.exe"
 )
 PYTHON312_PY = (
-    r"A:\Users\rhine\AppData\Local\Programs\Python\Python312\python.exe"
+    r"C:\Users\you\AppData\Local\Programs\Python\Python312\python.exe"
 )
 POWERINFER_PY = r"A:\PowerInferBuild\bin\server.exe"
 TOOL_PROMPT = "list the files in the current folder"

@@ -10,7 +10,7 @@ Make the local agent reachable from the operator's phone over the cellular
 network, as an interim step before the Reticulum mesh in `local_agent/ROADMAP.md`.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 ## Read this before writing any code

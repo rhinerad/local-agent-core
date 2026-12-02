@@ -1609,7 +1609,7 @@ BUILD = {
     "sync_config": [PY, "work/sync_omni_audio_config.py"],
     "check_config": [PY, "work/sync_omni_audio_config.py", "--check"],
     "build_auditions": [PY, "work/build_voice_auditions.py", "--out",
-                        r"A:\Users\rhine\Desktop\EQUAL_SHARES_VOICE_AUDITIONS"],
+                        r"C:\Users\you\Desktop\EQUAL_SHARES_VOICE_AUDITIONS"],
     "audition_dry_run": [PY, "work/render_voice_auditions.py", "--dry-run"],
     "rebuild_knowledge": [PY, "local_agent/build_knowledge_pack.py"],
     "validate_all_prompts": [PY, "local_agent/validate_h3_prompt.py", "--dir",

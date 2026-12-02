@@ -40,7 +40,7 @@ ROOT = Path(os.environ.get("GVD_ROOT") or Path(__file__).resolve().parent).resol
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 # COMFY_SHARED_INPUT: ComfyUI-Shared input folder (voice refs are copied here).
-COMFY_SHARED_INPUT = Path(os.environ.get("COMFY_SHARED_INPUT") or r"A:\Users\rhine\ComfyUI-Shared\input")
+COMFY_SHARED_INPUT = Path(os.environ.get("COMFY_SHARED_INPUT") or r"C:\Users\you\ComfyUI-Shared\input")
 COMFY_URL = os.environ.get("GVD_COMFY_URL", "http://127.0.0.1:8188")
 
 from local_agent.atomic_io import atomic_write_json  # noqa: E402

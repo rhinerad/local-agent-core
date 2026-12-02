@@ -24,7 +24,7 @@ def semantic_verdict_from_caption(caption: str, prompt: str, *, model: str | Non
     generic caption can never be mistaken for prompt-grounded QA.
     """
     reasons = []
-    if model != "qwen25-vl-nsfw-caption:v4-q4_k_m" or runtime != "llama.cpp":
+    if model != "qwen25-vl-caption:v4-q4_k_m" or runtime != "llama.cpp":
         reasons.append("semantic verdict is not from the exact Qwen2.5-VL Caption V4 llama.cpp runtime")
     try:
         raw = str(caption).strip()
@@ -330,7 +330,7 @@ def parse_video_director_scores(
 ) -> dict:
     """Parse Qwen2.5-VL float scores for the three director axes. Fail-closed."""
     reasons = []
-    if model != "qwen25-vl-nsfw-caption:v4-q4_k_m" or runtime != "llama.cpp":
+    if model != "qwen25-vl-caption:v4-q4_k_m" or runtime != "llama.cpp":
         reasons.append(
             "video-director verdict is not from the exact Qwen2.5-VL Caption V4 llama.cpp runtime"
         )

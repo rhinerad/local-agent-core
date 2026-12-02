@@ -122,13 +122,13 @@ class Qwen25VlIdentityTests(unittest.TestCase):
         release.assert_called_once_with()
 
     def test_pinned_constants_are_the_verified_huggingface_v4_pair(self):
-        self.assertEqual("mradermacher/Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF",
+        self.assertEqual("<caption-vlm-gguf-repo>",
                          caps.QWEN25_VL_REPOSITORY)
-        self.assertEqual("qwen25-vl-nsfw-caption:v4-q4_k_m", caps.QWEN25_VL_MODEL)
+        self.assertEqual("qwen25-vl-caption:v4-q4_k_m", caps.QWEN25_VL_MODEL)
         self.assertTrue(str(caps.QWEN25_VL_GGUF).endswith(
-            "Qwen2.5-VL-7B-NSFW-Caption-V4.Q4_K_M.local.gguf"))
+            "Qwen2.5-VL-7B-Caption-V4.Q4_K_M.local.gguf"))
         self.assertTrue(str(caps.QWEN25_VL_MMPROJ).endswith(
-            "Qwen2.5-VL-7B-NSFW-Caption-V4.mmproj-Q8_0.local.gguf"))
+            "Qwen2.5-VL-7B-Caption-V4.mmproj-Q8_0.local.gguf"))
         self.assertEqual(4_684_339_808, caps.QWEN25_VL_WEIGHTS_BYTES)
         self.assertEqual(
             "e6987f2c5b227f1903d44a7766c119000e7a779b043f4ce6c426c39d76fa845d",
@@ -137,11 +137,11 @@ class Qwen25VlIdentityTests(unittest.TestCase):
         self.assertEqual(
             "470186df4f8ea3b3fed49482a382edf118e539d9b7074177c51266f00c8262c1",
             caps.QWEN25_VL_MMPROJ_SHA256)
-        self.assertEqual("starsfriday/Qwen-Image-NSFW",
-                         caps.QWEN_IMAGE_NSFW_REPOSITORY)
+        self.assertEqual("<optional-qwen-image-lora-repo>",
+                         caps.QWEN_IMAGE_LORA_REPOSITORY)
         self.assertEqual(
             "af10a4787691e56cd72803eeaed7f249c1b689583938147cd4ddb31e7d2e1350",
-            caps.QWEN_IMAGE_NSFW_SHA256)
+            caps.QWEN_IMAGE_LORA_SHA256)
         self.assertEqual([caps.QWEN25_VL_MODEL], caps.VISION_PREFERENCES)
 
     def test_qwen_image_is_identity_only_and_not_an_sdxl_checkpoint(self):
