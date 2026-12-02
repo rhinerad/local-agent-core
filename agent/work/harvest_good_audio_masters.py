@@ -3,7 +3,7 @@
 
 WHAT THIS FOLDER IS
 -------------------
-`A:\\Users\\rhine\\ComfyUI-Shared\\output\\video\\good audio\\` holds takes the
+`C:\\Users\\you\\ComfyUI-Shared\\output\\video\\good audio\\` holds takes the
 operator rendered by hand and confirmed by ear: correct words, one dry voice, no
 doubling. They were rendered at SPEECH length, not scene length. They are the
 best audio this project has produced and they are the source for voice
@@ -80,7 +80,7 @@ except ModuleNotFoundError:  # metadata/audio analysis still works without WAV w
 
 ROOT = Path(__file__).resolve().parents[1]
 EQ = ROOT / "outputs" / "equal_shares"
-DEFAULT_SRC = Path(r"A:\Users\rhine\ComfyUI-Shared\output\video\good audio")
+DEFAULT_SRC = Path(r"C:\Users\you\ComfyUI-Shared\output\video\good audio")
 
 SR = 24000                  # masters are written at 24 kHz mono
 HOP = 0.02                  # envelope frame, seconds

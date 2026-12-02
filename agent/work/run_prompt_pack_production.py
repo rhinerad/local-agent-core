@@ -5640,7 +5640,7 @@ def apply_c027_start_identity_recovery(job, recovery_index, attempt_root=None):
             or completed_base_failure_count(attempt_root) < 2):
         return recovered
     anchor = Path(
-        r"A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09\local_agent\runtime\managed_tasks\f8f7f70e364d40c0\revisions\72a7c2e51de194b3da9a717c4d02f288a634d0075f9d8a240eafce3f7496194a\outputs\media\stills\pack_f8f7f70e364d40c0_72a7c2e5_c001_last\6e12ff2ab0b84085b765b7dd07a6bd4c\still.png"
+        r"C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09\local_agent\runtime\managed_tasks\f8f7f70e364d40c0\revisions\72a7c2e51de194b3da9a717c4d02f288a634d0075f9d8a240eafce3f7496194a\outputs\media\stills\pack_f8f7f70e364d40c0_72a7c2e5_c001_last\6e12ff2ab0b84085b765b7dd07a6bd4c\still.png"
     )
     if not anchor.is_file():
         return recovered
@@ -7013,7 +7013,7 @@ def stage_hand_detailer_input(reference, job, attempt_dir):
         source.load()
         dimensions = list(source.size)
     detector = Path(
-        r"A:\Users\rhine\ComfyUI-Shared\models\ultralytics\bbox\hand_yolov8s.pt"
+        r"C:\Users\you\ComfyUI-Shared\models\ultralytics\bbox\hand_yolov8s.pt"
     )
     if not detector.is_file():
         raise ValueError(f"hand detector is missing: {detector}")

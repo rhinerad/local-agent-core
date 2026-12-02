@@ -1,4 +1,4 @@
-# Claude Code / Codex prompt — uncensored image + reference + storyboard generator
+# Claude Code / Codex prompt — image + reference + storyboard generator
 
 Paste into your coding agent. Run from the repo root
 (`COMFYUI_STORY_HANDOFF_2026-08-09/`). This builds the project's stated core goal:
@@ -17,7 +17,7 @@ output lives in its own tree.
 
 - **Workhorse base (bulk storyboard):** a photoreal **SDXL** checkpoint —
   **RealVisXL V5.0** or **Juggernaut XL (Ragnarok)**. Fast (~4–6 s/1024px), ~8 GB,
-  uncensored-friendly, best identity ecosystem.
+  best identity ecosystem.
 - **Hero-frame tier (max realism):** **Chroma1-HD** (FLUX-family, Apache, no safety
   alignment) or **FLUX.1-dev GGUF Q8**, ~12–13 GB.
 - **Identity (looks like a real person, consistently):**
@@ -149,6 +149,6 @@ chosen models + measured VRAM, and sample outputs referenced. Add `image_render.
 ## Sequence note to the operator
 
 Phase 0 (inventory + approve downloads) and Phase 1 (single-image render on the SDXL
-workhorse) give a working uncensored image + reference-img generator fast. The personal
+workhorse) give a working image + reference-img generator fast. The personal
 LoRA (Phase 2) and the full story→storyboard automation (Phase 3–4) build on that. Do
 them in order; each phase is independently useful and independently reversible.

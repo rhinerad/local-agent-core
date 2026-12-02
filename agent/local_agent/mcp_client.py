@@ -29,12 +29,12 @@ log = logging.getLogger("local_agent.mcp_client")
 # Data/base root (models, input, output, Equal Shares evidence).
 COMFYUI_PATH = os.environ.get(
     "EQUAL_SHARES_COMFYUI_PATH",
-    r"A:\Users\rhine\ComfyUI-Shared",
+    r"C:\Users\you\ComfyUI-Shared",
 )
 # Split install: checkout that actually contains main.py / .venv.
 COMFYUI_CODE_PATH = os.environ.get(
     "EQUAL_SHARES_COMFYUI_CODE_PATH",
-    r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI",
+    r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI",
 )
 COMFYUI_URL = os.environ.get("EQUAL_SHARES_COMFYUI_URL", "http://127.0.0.1:8188")
 
@@ -107,7 +107,7 @@ def child_env(extra: dict[str, str] | None = None) -> dict[str, str]:
     # Rockernow listener. Override with EQUAL_SHARES_COMFYUI_RESTART_COMMAND.
     restart_cmd = os.environ.get("EQUAL_SHARES_COMFYUI_RESTART_COMMAND", "").strip()
     if not restart_cmd:
-        restart_ps1 = Path(r"A:\Users\rhine\.grok\long-running-background-tasks\restart_comfy_rockernow.ps1")
+        restart_ps1 = Path(r"C:\Users\you\.grok\long-running-background-tasks\restart_comfy_rockernow.ps1")
         if restart_ps1.is_file():
             restart_cmd = (
                 f'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{restart_ps1}"'

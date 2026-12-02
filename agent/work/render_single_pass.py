@@ -32,7 +32,7 @@ MANIFEST = PROJECT / "single_pass_manifest.json"
 LOG = PROJECT / "runtime" / "single_pass_supervisor.log"
 OWNER_LOCK = PROJECT / "runtime" / "render_queue_owner.json"
 
-COMFY_ROOT = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI")
+COMFY_ROOT = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI")
 COMFY_PYTHON = COMFY_ROOT / ".venv" / "Scripts" / "python.exe"
 MODEL_PATHS = PROJECT / "runtime" / "minimax_model_paths.yaml"
 COMFY_RUNTIME = PROJECT / "runtime" / "codex_comfy_runtime"
@@ -40,7 +40,7 @@ SHARED_INPUT = COMFY_RUNTIME / "input"
 SHARED_OUTPUT = COMFY_RUNTIME / "output"
 COMFY_USER = COMFY_RUNTIME / "user"
 COMFY_TEMP = COMFY_RUNTIME / "temp"
-LEGACY_SHARED_OUTPUT = Path(r"A:\Users\rhine\ComfyUI-Shared\output")
+LEGACY_SHARED_OUTPUT = Path(r"C:\Users\you\ComfyUI-Shared\output")
 
 API = "http://127.0.0.1:8188"
 
@@ -168,7 +168,7 @@ def stop_comfy(comfy_pid: int | None) -> None:
     else:
         cur = os.getpid()
         cmd = (f"Get-Process | Where-Object {{ $_.ProcessName -eq 'python' -and "
-               f"$_.Path -like 'A:\\Users\\rhine\\ComfyUI-Installs\\Rockernow\\*' -and "
+               f"$_.Path -like 'C:\\Users\\you\\ComfyUI-Installs\\Rockernow\\*' -and "
                f"$_.Id -ne {cur} }} | Stop-Process -Force")
     subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True)
     for _ in range(20):

@@ -8,7 +8,7 @@ Two jobs. The first finishes a fix that is code-complete but has never sent a re
 message. The second removes a fragility found while testing it.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 Read `CHANGELOG/2026-08-27_phone_scheduled_messages.md` first — it explains what

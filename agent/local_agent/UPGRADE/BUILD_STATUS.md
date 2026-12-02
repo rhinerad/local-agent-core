@@ -4,7 +4,7 @@
 > **Superseded for live state (2026-08-25).** The canonical current-state doc is
 > `docs/LOCAL_AGENT_CURRENT_HANDOFF_2026-08-30.md`, maintained by the Codex build
 > sessions. Much has been built since this board (agentic loop 16, feedback/video
-> actions 17, Qwen2.5-VL-NSFW-Caption V4 vision, RealVisXL smoke, storyboard
+> actions 17, Qwen2.5-VL Caption V4 vision, RealVisXL smoke, storyboard
 > approval gate, Sideband Tier A live). Read the canonical handoff first; this board
 > is a Claude-side prompt-authoring snapshot only.
 
@@ -34,7 +34,7 @@ numbered UPGRADE prompts. Update the status column when a prompt lands._
 | 16 | agentic reasoning/execution loop | **BUILT through stage 5** (2026-08-24) |
 | 17 | feedback + exemplar + video actions | **BUILT foundation** (2026-08-24) |
 | 18 | attention runtime optimization | **RESEARCHED** (2026-08-24; SageAttention rejected) |
-| 19 | vision model swap → Qwen2.5-VL NSFW | **PENDING** |
+| 19 | vision model swap → Qwen2.5-VL caption | **PENDING** |
 
 ## Operator-only live verification (needs the real GPU / phone — cannot be done headless)
 

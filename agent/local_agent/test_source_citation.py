@@ -64,14 +64,14 @@ class SourceLabelExtractionTests(unittest.TestCase):
         self.assertIsNone(label)
 
     def test_read_file_label_is_the_file_path(self):
-        result = "[File: A:\\Users\\rhine\\some_file.txt]\n\nHello world."
+        result = "[File: C:\\Users\\you\\some_file.txt]\n\nHello world."
         label = agent._tool_source_label("read_file", result)
-        self.assertEqual("A:\\Users\\rhine\\some_file.txt", label)
+        self.assertEqual("C:\\Users\\you\\some_file.txt", label)
 
     def test_list_dir_label_is_directory_path(self):
-        result = "A:\\Users\\rhine\\some_dir\n    file1.txt\n    file2.txt"
+        result = "C:\\Users\\you\\some_dir\n    file1.txt\n    file2.txt"
         label = agent._tool_source_label("list_dir", result)
-        self.assertEqual("A:\\Users\\rhine\\some_dir", label)
+        self.assertEqual("C:\\Users\\you\\some_dir", label)
 
     def test_list_memory_label_is_persistent_memory(self):
         result = "[Source: persistent memory]\nno facts remembered yet"

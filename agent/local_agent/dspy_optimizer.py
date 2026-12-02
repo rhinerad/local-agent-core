@@ -43,7 +43,7 @@ from media_accuracy_gate import (
     video_prompt_assertions,
 )
 
-EXACT_VLM_MODEL = "qwen25-vl-nsfw-caption:v4-q4_k_m"
+EXACT_VLM_MODEL = "qwen25-vl-caption:v4-q4_k_m"
 EXACT_VLM_RUNTIME = "llama.cpp"
 PHASE1_TASK_MODEL = "qwen2.5:1.5b"
 PHASE1_PROMPT_MODEL = "llama3.1:8b"

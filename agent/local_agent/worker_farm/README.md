@@ -39,7 +39,7 @@ local_agent\worker_farm\.venv\Scripts\python.exe -m unittest local_agent.worker_
 
 ## Bootstrap
 
-**Live Redis on DuranGamingPC** is Ubuntu-24.04 Docker CE
+**Live Redis on WORKSTATION** is Ubuntu-24.04 Docker CE
 (`local-agent-phase1-redis`), started at boot by
 `\local-agent-wsl-docker-boot`. User-env `FARM_REDIS_ENGINE=wsl` is the
 effective default on this machine (`2026-09-03bg`/`bh`, reboot-verified
@@ -60,7 +60,7 @@ value (or pass `-Engine wsl`). Do not follow the Desktop “wait for
 3. Run `Initialize-Phase1Secrets.ps1` once. It creates a unique Redis password
    and a base64 32-byte AES key locally, does not print them, and keeps the
    generated `.env` file out of source control. After write it disables NTFS
-   inheritance and grants only `SYSTEM:(R,W)` and `DURANGAMINGPC\rhine:(R,W)`
+   inheritance and grants only `SYSTEM:(R,W)` and `WORKSTATION\rhine:(R,W)`
    (same lockdown as `Add-Phase1SecondaryWorkerCredential.ps1` and the
    `runtime/redis-acl` copies Restore stages). Verify without touching live
    secrets: `Initialize-Phase1Secrets.ps1 -LockdownProbe` or
@@ -171,7 +171,7 @@ powershell -File local_agent\worker_farm\dashboard\Start-FarmDashboard.ps1
 Open `http://127.0.0.1:8765/`. To reach it from another host, opt in (never `0.0.0.0`):
 
 ```
-$env:FARM_DASHBOARD_HOST = '192.168.50.208'   # home LAN, unauthenticated
+$env:FARM_DASHBOARD_HOST = '192.168.1.208'   # home LAN, unauthenticated
 # or
 $env:FARM_DASHBOARD_HOST = '10.90.90.1'       # WireGuard hub overlay
 powershell -File local_agent\worker_farm\dashboard\Start-FarmDashboard.ps1

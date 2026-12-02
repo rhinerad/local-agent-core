@@ -5,8 +5,8 @@
 
 ## Assets (already staged into Comfy input)
 
-- `A:\Users\rhine\ComfyUI-Shared\input\C001_ref_still.png` (from C001 FLUX still)
-- `A:\Users\rhine\ComfyUI-Shared\input\C001_master_voice.wav` (from C001 native audio lock)
+- `C:\Users\you\ComfyUI-Shared\input\C001_ref_still.png` (from C001 FLUX still)
+- `C:\Users\you\ComfyUI-Shared\input\C001_master_voice.wav` (from C001 native audio lock)
 
 ## New module
 

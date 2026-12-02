@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE.parent))
 
 GIT = os.environ.get("GIT_EXE", r"C:\Program Files\Git\cmd\git.exe")
-COMFY_PY = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\.venv\Scripts\python.exe")
-COMFY_NODES = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\custom_nodes")
+COMFY_PY = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\.venv\Scripts\python.exe")
+COMFY_NODES = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\custom_nodes")
 AGENT_PY = Path(sys.executable)
 QUARANTINE = ROOT / "local_agent" / "runtime" / "gvd_qa" / "quarantine"
 TRUST_RECEIPT = (
@@ -160,7 +160,7 @@ def queue_idle(url: str = "http://127.0.0.1:8188") -> bool:
 def restart_comfy() -> None:
     if not queue_idle():
         raise RuntimeError("Comfy queue is busy; refusing restart")
-    script = Path(r"A:\Users\rhine\.grok\long-running-background-tasks\restart_comfy_rockernow.ps1")
+    script = Path(r"C:\Users\you\.grok\long-running-background-tasks\restart_comfy_rockernow.ps1")
     run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)])
 
 

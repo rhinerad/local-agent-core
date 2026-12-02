@@ -10,7 +10,7 @@ the camera and voice. **No Android development, no app store, no downloads** —
 this is a Progressive Web App, which Android treats as a real installed app.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 ## Read this first — the constraint that shapes everything

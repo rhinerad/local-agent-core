@@ -39,7 +39,7 @@ VIDEO_TIMEOUT_S = 1800.0
 TRACE_DIR = ROOT / "logs" / "run_traces"
 EXISTING_START = ROOT / "local_agent" / "runtime" / "dspy_opt" / "flf_start_00001_.png"
 EXISTING_END = ROOT / "local_agent" / "runtime" / "dspy_opt" / "flf_end_00001_.png"
-COMFY_INPUT = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\input")
+COMFY_INPUT = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\input")
 # MiniMax H3 fl2va (32B CLIP) OOMed this 16 GB card. Use Wan 2.2 FLF + GGUF
 # Q4 so weights stream; native WanFirstLastFrameToVideo takes start+end images.
 UNET_GGUF_HIGH = "wan2.2_i2v_high_noise_14B_Q4_K_M.gguf"

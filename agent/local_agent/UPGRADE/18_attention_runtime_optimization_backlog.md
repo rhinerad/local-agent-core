@@ -15,7 +15,7 @@ The actual Rockernow ComfyUI environment already has
 Triton, and an RTX 5080 (`sm_120`). This is not a missing optimization.
 
 The preserved controlled test in
-`A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\optimization_report\SAGEATTENTION_BLACKWELL_FINDINGS.md`
+`C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\optimization_report\SAGEATTENTION_BLACKWELL_FINDINGS.md`
 established the exact CUDA KJNodes backend fails with **“no kernel image is
 available for execution on the device”**: that wheel carries sm80/sm89/sm90
 kernels, not a runnable sm120 kernel. Its Triton alternative passed a numerical

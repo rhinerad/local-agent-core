@@ -193,8 +193,8 @@ always sets:
 
 | Variable | Value |
 |---|---|
-| `COMFYUI_PATH` | `A:\Users\rhine\ComfyUI-Shared` (data/base: models, input, output, Equal Shares evidence) |
-| `COMFYUI_CODE_PATH` | `A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI` (split install: `main.py` / `.venv`) |
+| `COMFYUI_PATH` | `C:\Users\you\ComfyUI-Shared` (data/base: models, input, output, Equal Shares evidence) |
+| `COMFYUI_CODE_PATH` | `C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI` (split install: `main.py` / `.venv`) |
 | `COMFYUI_URL` | `http://127.0.0.1:8188` |
 
 Seven named tools wrap comfyui-mcp groups — there is no raw "call any MCP tool"
@@ -491,7 +491,7 @@ only `detailed_description` for beat brackets and missed one in
 The agent can read and write files and access the internet, the same way
 ChatGPT Desktop does. Ask it in plain language:
 
-- *"Read my notes at C:\Users\rhine\Desktop\notes.txt"* → `read_file`
+- *"Read my notes at C:\Users\you\Desktop\notes.txt"* → `read_file`
 - *"Save this to work/my_script.py"* → `write_file`
 - *"Run this Python snippet and fix the error"* → `run_code` (sandbox only)
 - *"List what's in the outputs folder"* → `list_dir`
@@ -562,7 +562,7 @@ with the specific fact you want to keep.
   `local_agent/sandbox/run_<id>/`. Tested: unknown tools, path traversal in a
   clip id, arbitrary doc reads, injected shell strings, a path outside the
   sandbox, and a script that opens a project file are all refused.
-- **Invent missing senses.** The configured `qwen25-vl-nsfw-caption:v4-q4_k_m` model genuinely analyzes
+- **Invent missing senses.** The configured `qwen25-vl-caption:v4-q4_k_m` model genuinely analyzes
 images and video frames. Video analysis defaults to an exact observation at each
 second plus an adjacent-frame action comparison, so a 5–8 second reference has
 a prompt-ready visual-state and motion-beat timeline rather than one vague clip
@@ -611,18 +611,18 @@ or `fps: 2` only when the extra analysis time is worth it. FFmpeg measures audio
 | `test_router_switching.py` | deterministic CPU/GPU handoff and resident-model eviction checks |
 | `test_lxmf_bridge.py` | mocked pairing, remote denial/audit, persistence and chunking checks |
 | `Modelfile.equal-shares` | `ollama create equal-shares -f` — local, no download |
-| `Modelfile.qwen25-vl-nsfw-caption` | compatibility record of the explicit two-file Qwen2.5-VL Caption V4 import; the agent uses CUDA llama.cpp because current Ollama rejects this GGUF |
+| `Modelfile.qwen25-vl-caption` | compatibility record of the explicit two-file Qwen2.5-VL Caption V4 import; the agent uses CUDA llama.cpp because current Ollama rejects this GGUF |
 | `setup_qwen25_vl_caption.ps1` | opt-in 5.33 GB V4 model/Q8_0-projector download; never runs automatically |
 
 ## Vision model setup
 
 The image and video tools use the locally imported
 the explicit V4 GGUF pair from
-`mradermacher/Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF`, kept together under
-`A:\Users\rhine\ComfyUI-Shared\models\LLM\GGUF\mradermacher\Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF`:
+`<caption-vlm-gguf-repo>`, kept together under
+`C:\Users\you\ComfyUI-Shared\models\LLM\GGUF\mradermacher\Qwen2.5-VL-7B-Caption-V4-GGUF`:
 
-- `Qwen2.5-VL-7B-NSFW-Caption-V4.Q4_K_M.local.gguf` — about 4.68 GB
-- `Qwen2.5-VL-7B-NSFW-Caption-V4.mmproj-Q8_0.local.gguf` — about 0.70 GB
+- `Qwen2.5-VL-7B-Caption-V4.Q4_K_M.local.gguf` — about 4.68 GB
+- `Qwen2.5-VL-7B-Caption-V4.mmproj-Q8_0.local.gguf` — about 0.70 GB
 
 When you are ready to make that approximately 5.33 GB download, run once:
 
@@ -641,9 +641,9 @@ with separate system and user roles; it does **not** paste raw image-token
 markup into prompts because llama.cpp applies the model's native Qwen2.5-VL
 template itself.
 
-`starsfriday/Qwen-Image-NSFW` is an optional diffusion LoRA, not a vision
+`<optional-qwen-image-lora-repo>` is an optional diffusion LoRA, not a vision
 caption model. The agent records its expected checkpoint location as
-`ComfyUI-Shared\models\diffusion_models\qwen_image_nsfw.safetensors`, but never
+`ComfyUI-Shared\models\diffusion_models\qwen_image_lora.safetensors`, but never
 loads or downloads it at startup. It can only be loaded by a future explicit
 image-generation/diffusion action.
 
@@ -756,7 +756,7 @@ The checked-in Wi-Fi profile is `local_agent/rns_wifi/config`. It uses both the
 active Ethernet and Wi-Fi adapters, because this workstation is wired while the
 phone is on Wi-Fi. If the phone's **Announce Stream** remains empty after a
 minute, use Sideband's **☰ → Preferences → Connectivity → Connect via TCP**
-toggle and enter host **192.168.50.208**, port **4242**. Restart Sideband's RNS
+toggle and enter host **192.168.1.208**, port **4242**. Restart Sideband's RNS
 service (or restart the app if that button is absent). That is a local-subnet-only
 Reticulum fallback for routers that isolate Wi-Fi multicast; it does not expose
 the web GUI, which remains at `127.0.0.1`. If Windows replaces an adapter and
@@ -764,7 +764,7 @@ its internal identifier changes, update the matching `devices` entry before
 restarting the bridge.
 
 On this workstation the first live phone connection was verified through the
-more restrictive `Equal Shares Sideband LXMF Phone 192.168.50.80` firewall rule:
+more restrictive `Equal Shares Sideband LXMF Phone 192.168.1.80` firewall rule:
 only that phone address can reach TCP 4242. The launcher recognizes that rule
 and will not ask to broaden it. If the phone receives a new Wi-Fi address,
 apply `local_agent/APPLY_SIDEBAND_PHONE_FIREWALL.ps1` as administrator after
@@ -876,7 +876,7 @@ python local_agent\agent.py
 The guarded still-image tools have two explicit profiles. `realvisxl` remains
 the default complete SDXL checkpoint. `realpro_flux` is the operator-provided
 Flux **UNet-only** model at
-`A:\Users\rhine\Downloads\realProV3_realProV3Unet.safetensors`; it is loaded
+`C:\Users\you\Downloads\realProV3_realProV3Unet.safetensors`; it is loaded
 only with Flux `clip_l.safetensors`, `t5xxl_fp16.safetensors`, and
 `ae.safetensors`. It is text-to-image only for now and must never be loaded as
 an SD 1.5 checkpoint.
@@ -884,7 +884,7 @@ an SD 1.5 checkpoint.
 Example tool argument: `"model_profile": "realpro_flux"`.
 
 `alicemix_sd15` is a separate complete SD 1.5 checkpoint at
-`A:\Users\rhine\Downloads\realAlicemixV1_v10.safetensors`, **not** a LoRA
+`C:\Users\you\Downloads\realAlicemixV1_v10.safetensors`, **not** a LoRA
 for RealVisXL. Its recorded baseline is 30 steps, DPM++ 2M Karras, CFG 11, and
 the supplied detailed-light/RAW prompt terms. The documented
 `realesrgan-x4minus` upscaler and negative embeddings are not installed, so

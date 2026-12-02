@@ -13,7 +13,7 @@ fix list distilled from it, in the same priority order (cheapest/safest first,
 biggest/riskiest last). Nothing in the audit has been implemented yet.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 ## Ground rule

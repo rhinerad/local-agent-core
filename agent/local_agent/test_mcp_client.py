@@ -173,7 +173,7 @@ class McpClientMockTests(unittest.TestCase):
         self.assertEqual(env["COMFYUI_URL"], mcp_client.COMFYUI_URL)
         self.assertEqual(env["COMFYUI_CODE_PATH"], mcp_client.COMFYUI_CODE_PATH)
         self.assertEqual(env["COMFYUI_MCP_TOOL_MODE"], "full")
-        self.assertEqual(env["COMFYUI_PATH"], r"A:\Users\rhine\ComfyUI-Shared")
+        self.assertEqual(env["COMFYUI_PATH"], r"C:\Users\you\ComfyUI-Shared")
         self.assertEqual(env["COMFYUI_URL"], "http://127.0.0.1:8188")
         self.assertIn("COMFYUI_RESTART_COMMAND", env)
         self.assertIn("restart_comfy_rockernow.ps1", env["COMFYUI_RESTART_COMMAND"])

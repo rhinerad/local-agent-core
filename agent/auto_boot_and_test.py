@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(os.environ.get("GVD_ROOT") or Path(__file__).resolve().parent).resolve()
-COMFY_ROOT = Path(os.environ.get("COMFY_ROOT") or r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI")
+COMFY_ROOT = Path(os.environ.get("COMFY_ROOT") or r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI")
 LIVE_TEST_TIMEOUT_S = float(os.environ.get("GVD_LIVE_TEST_TIMEOUT_S", "7200"))
 COMFY_PYTHON = COMFY_ROOT / ".venv" / "Scripts" / "python.exe"
 COMFY_MAIN = COMFY_ROOT / "main.py"

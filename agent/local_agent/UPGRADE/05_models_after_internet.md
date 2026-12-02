@@ -8,7 +8,7 @@ Download the models and switch on everything upgrades 1–4 built. **This prompt
 downloads roughly 21 GB — do not run it on a metered connection.**
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 ## Confirm before downloading

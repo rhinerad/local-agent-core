@@ -24,11 +24,11 @@ import llama_cpp_client
 
 WHISPER_MODEL = Path(os.environ.get(
     "EQUAL_SHARES_WHISPER_MODEL",
-    r"A:\Users\rhine\ComfyUI-Shared\models\sonicLipsyncFor_comfyui\sonic\whisper-tiny",
+    r"C:\Users\you\ComfyUI-Shared\models\sonicLipsyncFor_comfyui\sonic\whisper-tiny",
 ))
 COMFY_PYTHON = Path(os.environ.get(
     "EQUAL_SHARES_COMFY_PYTHON",
-    r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\.venv\Scripts\python.exe",
+    r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\.venv\Scripts\python.exe",
 ))
 
 
@@ -98,18 +98,18 @@ VRAM_SAFETY_MB = 1024   # headroom beyond a model's peak VRAM need
 # Q4_K_M is 4.68 GB and the working matching Q8_0 projector is 0.70 GB. Eight
 # GB of free VRAM plus one GB safety headroom leaves room for the image encoder and a
 # practical context window on this 16 GB GPU, without CPU layer offload.
-QWEN25_VL_MODEL = "qwen25-vl-nsfw-caption:v4-q4_k_m"
-QWEN25_VL_REPOSITORY = "mradermacher/Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF"
+QWEN25_VL_MODEL = "qwen25-vl-caption:v4-q4_k_m"
+QWEN25_VL_REPOSITORY = "<caption-vlm-gguf-repo>"
 QWEN25_VL_ROOT = Path(os.environ.get(
     "EQUAL_SHARES_QWEN25_VL_DIR",
-    r"A:\Users\rhine\ComfyUI-Shared\models\LLM\GGUF\mradermacher\Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF",
+    r"C:\Users\you\ComfyUI-Shared\models\LLM\GGUF\mradermacher\Qwen2.5-VL-7B-Caption-V4-GGUF",
 ))
 # ``.local.gguf`` distinguishes verified local copies from any failed transfer
 # left by a downloader.  llama.cpp accepts the standard GGUF extension.
-QWEN25_VL_GGUF = QWEN25_VL_ROOT / "Qwen2.5-VL-7B-NSFW-Caption-V4.Q4_K_M.local.gguf"
-QWEN25_VL_MMPROJ = QWEN25_VL_ROOT / "Qwen2.5-VL-7B-NSFW-Caption-V4.mmproj-Q8_0.local.gguf"
+QWEN25_VL_GGUF = QWEN25_VL_ROOT / "Qwen2.5-VL-7B-Caption-V4.Q4_K_M.local.gguf"
+QWEN25_VL_MMPROJ = QWEN25_VL_ROOT / "Qwen2.5-VL-7B-Caption-V4.mmproj-Q8_0.local.gguf"
 # Hugging Face LFS SHA-256 for the exact V4 Q4_K_M + matching Q8_0 projector
-# (mradermacher/Qwen2.5-VL-7B-NSFW-Caption-V4-GGUF, tree fetched 2026-08-30).
+# (<caption-vlm-gguf-repo>, tree fetched 2026-08-30).
 # Size-only checks are not identity: a truncated or swapped GGUF of similar
 # length must not start the watcher runtime.
 QWEN25_VL_WEIGHTS_BYTES = 4_684_339_808
@@ -121,7 +121,7 @@ QWEN25_VL_VRAM_MB = 8000
 QWEN25_VL_RUNTIME_HOST = os.environ.get("EQUAL_SHARES_QWEN25_VL_HOST", "127.0.0.1:11436")
 QWEN25_VL_LLAMA_SERVER = Path(os.environ.get(
     "EQUAL_SHARES_QWEN25_VL_SERVER",
-    r"A:\Users\rhine\ComfyUI-Shared\runtimes\llama.cpp-cuda\llama-server.exe",
+    r"C:\Users\you\ComfyUI-Shared\runtimes\llama.cpp-cuda\llama-server.exe",
 ))
 QWEN25_VL_RUNTIME_STATE = Path(__file__).resolve().parent / "runtime" / "qwen25_vl_runtime.json"
 # Output of every production launch of that server (this module's watcher
@@ -139,16 +139,16 @@ MINICPM_VRAM_MB = QWEN25_VL_VRAM_MB
 # Qwen-Image is not part of sensory analysis.  It is an optional LoRA used only
 # by a future, explicitly requested diffusion operation; importing this module
 # must never load it or trigger a download.
-QWEN_IMAGE_NSFW_REPOSITORY = "starsfriday/Qwen-Image-NSFW"
-QWEN_IMAGE_NSFW_FILE = Path(os.environ.get(
-    "EQUAL_SHARES_QWEN_IMAGE_NSFW_FILE",
-    r"A:\Users\rhine\ComfyUI-Shared\models\diffusion_models\qwen_image_nsfw.safetensors",
+QWEN_IMAGE_LORA_REPOSITORY = "<optional-qwen-image-lora-repo>"
+QWEN_IMAGE_LORA_FILE = Path(os.environ.get(
+    "EQUAL_SHARES_QWEN_IMAGE_LORA_FILE",
+    r"C:\Users\you\ComfyUI-Shared\models\diffusion_models\qwen_image_lora.safetensors",
 ))
 # This is a Qwen-Image LoRA (base Qwen/Qwen-Image), not an SDXL checkpoint.
 # work/image_render.py only builds CheckpointLoaderSimple graphs for RealVisXL,
 # so this identity is recorded and never loaded by the storyboard planner.
-QWEN_IMAGE_NSFW_BYTES = 188_807_872
-QWEN_IMAGE_NSFW_SHA256 = "af10a4787691e56cd72803eeaed7f249c1b689583938147cd4ddb31e7d2e1350"
+QWEN_IMAGE_LORA_BYTES = 188_807_872
+QWEN_IMAGE_LORA_SHA256 = "af10a4787691e56cd72803eeaed7f249c1b689583938147cd4ddb31e7d2e1350"
 
 _SHA256_CACHE: dict[tuple[str, int, int], str] = {}
 
@@ -557,24 +557,24 @@ def capability(name: str) -> dict:
             "feature": "AES-256-GCM idle-only encryption for local feedback records",
         }
     if name == "qwen_image_diffusion":
-        present = QWEN_IMAGE_NSFW_FILE.is_file()
-        size = QWEN_IMAGE_NSFW_FILE.stat().st_size if present else 0
+        present = QWEN_IMAGE_LORA_FILE.is_file()
+        size = QWEN_IMAGE_LORA_FILE.stat().st_size if present else 0
         return {
-            "available": present and size == QWEN_IMAGE_NSFW_BYTES,
+            "available": present and size == QWEN_IMAGE_LORA_BYTES,
             "loaded": False,
             "load_policy": ("identity only; work/image_render.py has no Qwen-Image LoRA "
                             "graph (it is RealVisXL CheckpointLoaderSimple). Do not load "
                             "this adapter from sensory analysis or import."),
-            "repository": QWEN_IMAGE_NSFW_REPOSITORY,
+            "repository": QWEN_IMAGE_LORA_REPOSITORY,
             "base_model": "Qwen/Qwen-Image",
             "kind": "lora",
-            "checkpoint": str(QWEN_IMAGE_NSFW_FILE),
-            "expected_bytes": QWEN_IMAGE_NSFW_BYTES,
-            "expected_sha256": QWEN_IMAGE_NSFW_SHA256,
-            "reason": ("Qwen-Image-NSFW LoRA file is present; UPGRADE 13 cannot load it "
+            "checkpoint": str(QWEN_IMAGE_LORA_FILE),
+            "expected_bytes": QWEN_IMAGE_LORA_BYTES,
+            "expected_sha256": QWEN_IMAGE_LORA_SHA256,
+            "reason": ("Qwen-Image LoRA file is present; UPGRADE 13 cannot load it "
                        "because its planner only builds SDXL CheckpointLoaderSimple graphs"
                        if present else
-                       "Qwen-Image-NSFW LoRA is not on disk; UPGRADE 13 has no loader for it"),
+                       "Qwen-Image LoRA is not on disk; UPGRADE 13 has no loader for it"),
         }
     raise KeyError(f"unknown capability {name!r}")
 

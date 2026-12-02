@@ -41,7 +41,7 @@ class FeedbackTests(unittest.TestCase):
             with patch.object(store, "DIR", root / "chats"), store_patch, key_patch, env_patch, \
                  patch.object(memory, "_STORE", root / "memory.json"):
                 conv = store.create("question")
-                store.append(conv["id"], "user", "private question A:\\Users\\rhine\\note.txt")
+                store.append(conv["id"], "user", "private question C:\\Users\\you\\note.txt")
                 store.append(conv["id"], "assistant", "answer")
                 result = feedback.submit(conv["id"], "helpful")
                 self.assertTrue(result["ok"])
@@ -91,8 +91,8 @@ class FeedbackTests(unittest.TestCase):
             with patch.object(store, "DIR", root / "chats"), store_patch, key_patch, env_patch:
                 conv = store.create("question")
                 store.append(conv["id"], "user",
-                             "Use A:\\Users\\rhine\\secret.txt, me@example.com, api_key=abc123")
-                store.append(conv["id"], "assistant", "Saved in C:\\Users\\rhine\\output.txt")
+                             "Use C:\\Users\\you\\secret.txt, me@example.com, api_key=abc123")
+                store.append(conv["id"], "assistant", "Saved in C:\\Users\\you\\output.txt")
                 result = feedback.submit(conv["id"], "helpful", mode="full_sanitized")
                 self.assertTrue(result["ok"])
                 feedback_manager.flush_pending(force=True)
