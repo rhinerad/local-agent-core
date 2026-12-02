@@ -51,6 +51,10 @@ are the tool step, `gpu_gate` and `preflight` are the GPU permission check,
 
 ## The full agent (`agent/`)
 
+![A 27-second tour of the agent's desktop app: the GPU permission and outside-action gates, handing the GPU back to video renders, and a request typed in. Nothing was sent during the recording.](docs/visuals/local-agent-gui-tour.gif)
+
+*The desktop app (`agent/local_agent/server.py` and `static/index.html`), recorded on my PC. No request was sent, so nothing ran. Chat history is blurred, and so is the model menu. The captions were added for the recording.*
+
 | Area | Where |
 |---|---|
 | Agent loop | `agent/local_agent/agent.py`, `router.py`, `tools.py`: hop-capped tool loop, stuck-loop guard, per-hop GPU/CPU model routing |
