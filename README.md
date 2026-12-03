@@ -51,9 +51,9 @@ are the tool step, `gpu_gate` and `preflight` are the GPU permission check,
 
 ## The full agent (`agent/`)
 
-![A 27-second tour of the agent's desktop app: the GPU permission and outside-action gates, handing the GPU back to video renders, and a request typed in. Nothing was sent during the recording.](docs/visuals/local-agent-gui-tour.gif)
+![The agent handling one real request: it routes to a GPU model, calls run_code in its sandbox, and answers with the invoice total the code printed.](docs/visuals/local-agent-task.gif)
 
-*The desktop app (`agent/local_agent/server.py` and `static/index.html`), recorded on my PC. No request was sent, so nothing ran. Chat history is blurred, and so is the model menu. The captions were added for the recording.*
+*One real request, recorded on my PC: the agent picks a model, runs the code in its sandbox (`run_code`), and reports the printed total, $463.04, which is correct. Every step is labelled as a proposal or an observed result, so a claimed action never looks like proof. The wait times are shortened; the real run took about a minute. For the recording, chat history and the settings panels are blurred, model names are shown as "local model", folder paths as "[path]", and the internal tool list is hidden. There is also a [shorter tour of the settings](docs/visuals/local-agent-gui-tour.gif) (the GPU permission and outside-action gates).*
 
 | Area | Where |
 |---|---|
