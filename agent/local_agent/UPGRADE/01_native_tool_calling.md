@@ -8,7 +8,7 @@ Replace the local agent's hand-rolled text tool protocol with **Ollama's native
 function calling**. No downloads. Work straight through; do not stop to check in.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 Read `local_agent/README.md` and `local_agent/agent.py` first.

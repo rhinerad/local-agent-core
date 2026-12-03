@@ -16,7 +16,7 @@ from typing import Any
 from .paths import GvdLayout, HANDOFF_ROOT, HEADROOM_MIB
 from .schema import sha256_json
 
-DEFAULT_COMFY_ROOT = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI")
+DEFAULT_COMFY_ROOT = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI")
 DEFAULT_COMFY_URL = "http://127.0.0.1:8188"
 DEFAULT_OLLAMA_GPU = "http://127.0.0.1:11434"
 DEFAULT_OLLAMA_CPU = "http://127.0.0.1:11435"

@@ -22,7 +22,7 @@ from gvd_tool_router.paths import GvdLayout
 from gvd_tool_router.smoke_measure import preflight, run_one
 
 COMFY = "http://127.0.0.1:8188"
-COMFY_INPUT = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI\input")
+COMFY_INPUT = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI\input")
 RECEIPT = ROOT / "local_agent" / "runtime" / "gvd_qa" / "jobs" / "br24_C017_end_20260921T182819Z" / "accepted.json"
 RUBRIC = HERE / "profiles" / "br24_c017_end_rubric.json"
 GRAPH = ROOT / "local_agent" / "gvd_tool_router" / "fixtures" / "wan_i2v_smoke.api.json"

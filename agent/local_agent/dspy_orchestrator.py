@@ -258,7 +258,7 @@ try:
 except Exception:
     MINIMAX_H3_STEPS = 20
 
-EXACT_VLM_MODEL = "qwen25-vl-nsfw-caption:v4-q4_k_m"
+EXACT_VLM_MODEL = "qwen25-vl-caption:v4-q4_k_m"
 EXACT_VLM_RUNTIME = "llama.cpp"
 DEFAULT_COMFY_URL = os.environ.get("EQUAL_SHARES_COMFYUI_URL", "http://127.0.0.1:8188")
 WAN_TIMEOUT_S = float(os.environ.get("GVD_WAN_TIMEOUT_S", "3600"))
@@ -1884,7 +1884,7 @@ def generate_minimax_clip(
             _dump_path.write_text(json.dumps(_audit, indent=2, ensure_ascii=False), encoding="utf-8")
             print(f"  DEBUG payload dump -> {_dump_path}")
             if "c001" in str(clip_id).lower():
-                _alias = Path(r"A:/Users/rhine/.grok/long-running-background-tasks") / "debug_c001_payload.json"
+                _alias = Path(r"C:/Users/you/.grok/long-running-background-tasks") / "debug_c001_payload.json"
                 _alias.write_text(json.dumps(_audit, indent=2, ensure_ascii=False), encoding="utf-8")
                 print(f"  DEBUG C001 alias -> {_alias}")
         except Exception as _dump_exc:

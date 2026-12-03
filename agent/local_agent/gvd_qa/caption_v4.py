@@ -44,7 +44,7 @@ def caption_v4_checklist(
     requirements: list[dict[str, Any]],
     *,
     host: str = "127.0.0.1:11436",
-    model: str = "qwen25-vl-nsfw-caption:v4-q4_k_m",
+    model: str = "qwen25-vl-caption:v4-q4_k_m",
     chat_fn=None,
 ) -> list[dict[str, Any]]:
     if chat_fn is None:

@@ -17,7 +17,7 @@ from .constants import (
 from .duplicate import detect_duplicates
 from .parse import parse_verifier_outputs
 
-VLM_MODEL = "qwen25-vl-nsfw-caption:v4-q4_k_m"
+VLM_MODEL = "qwen25-vl-caption:v4-q4_k_m"
 VLM_RUNTIME = "llama.cpp"
 
 

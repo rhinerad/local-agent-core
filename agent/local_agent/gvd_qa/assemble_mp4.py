@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 FFMPEG = Path(
-    r"A:\Users\rhine\AppData\Local\Microsoft\WinGet\Packages"
+    r"C:\Users\you\AppData\Local\Microsoft\WinGet\Packages"
     r"\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
     r"\ffmpeg-8.1-full_build\bin\ffmpeg.exe"
 )

@@ -42,14 +42,14 @@ class MediaAccuracyGateTests(unittest.TestCase):
                 '"setting_matches":true,'
                 '"identity_continuity":true,"no_forbidden_equipment":true,'
                 '"blind_observation_consistent":true}}')
-        r = semantic_verdict_from_caption(good, "apartment actor", model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp")
+        r = semantic_verdict_from_caption(good, "apartment actor", model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp")
         self.assertEqual(r["status"], "pass")
         bad = semantic_verdict_from_caption("A man in a room", "apartment actor", model="stub", runtime="ollama")
         self.assertEqual(bad["status"], "fail")
 
     def test_semantic_verdict_fails_without_prompt_checks_or_on_false_check(self):
         missing = '{"pass":true,"rationale":"Looks plausible.","observed":{"subjects":[],"setting":"room"}}'
-        r = semantic_verdict_from_caption(missing, "actor points", model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp")
+        r = semantic_verdict_from_caption(missing, "actor points", model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp")
         self.assertEqual(r["status"], "fail")
         false_check = ('{"pass":true,"rationale":"The actor is absent.",'
                        '"observed":{"subjects":[],"setting":"room"},'
@@ -58,7 +58,7 @@ class MediaAccuracyGateTests(unittest.TestCase):
                        '"setting_matches":true,'
                        '"identity_continuity":false,"no_forbidden_equipment":true,'
                        '"blind_observation_consistent":false}}')
-        r = semantic_verdict_from_caption(false_check, "actor points", model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp")
+        r = semantic_verdict_from_caption(false_check, "actor points", model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp")
         self.assertEqual(r["status"], "fail")
     def test_pass_and_hashes_remain_unapproved_without_semantic(self):
         with tempfile.TemporaryDirectory() as d:
@@ -434,7 +434,7 @@ class MediaAccuracyGateTests(unittest.TestCase):
             '{"text_video_alignment":1.0,"temporal_consistency":1.0,'
             '"aesthetic_quality":0.80,"rationale":{}}',
             "backrooms hallway",
-            model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp",
+            model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp",
         )
         self.assertEqual(parsed["minimum"], 0.80)
         strict = video_director_passes_curriculum(parsed, 99)
@@ -451,7 +451,7 @@ class MediaAccuracyGateTests(unittest.TestCase):
         )
         parsed = parse_video_director_scores(
             caption, "drone cliffs",
-            model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp",
+            model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp",
         )
         self.assertEqual(parsed["status"], "pass")
         self.assertEqual(parsed["scores"]["text_video_alignment"], 0.72)
@@ -465,7 +465,7 @@ class MediaAccuracyGateTests(unittest.TestCase):
 
     def test_parse_video_director_scores_fail_closed(self):
         prose = parse_video_director_scores(
-            "looks pretty good", model="qwen25-vl-nsfw-caption:v4-q4_k_m",
+            "looks pretty good", model="qwen25-vl-caption:v4-q4_k_m",
             runtime="llama.cpp",
         )
         self.assertEqual(prose["status"], "fail")
@@ -477,7 +477,7 @@ class MediaAccuracyGateTests(unittest.TestCase):
         percent = parse_video_director_scores(
             '{"text_video_alignment":"72%","temporal_consistency":0.8,'
             '"aesthetic_quality":0.9}',
-            model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp",
+            model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp",
         )
         self.assertEqual(percent["status"], "pass")
         self.assertEqual(percent["scores"]["text_video_alignment"], 0.72)

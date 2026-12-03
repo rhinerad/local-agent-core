@@ -496,7 +496,7 @@ not only whether the gold chunk id is in top-5.
 1. `docs/RUNBOOK.md:1`  
    match_by=lexical score=22.2358  
    ## 0. Is this the workstation, or the farm?  
-   (LAN IP tonight: `192.168.50.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
+   (LAN IP tonight: `192.168.1.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
 
 2. `CHANGELOG/2026-09-02t_farm_health.md:0`  
    match_by=lexical score=19.8773  
@@ -543,7 +543,7 @@ not only whether the gold chunk id is in top-5.
 5. `CHANGELOG/2026-09-03n_farm_status_dashboard.md:0`  
    match_by=both score=0.0257  
    # 2026-09-03n — farm status dashboard (LAN :8765)  
-   # 2026-09-03n — farm status dashboard (LAN :8765) Stdlib-only local farm monitoring dashboard on DuranGamingPC. ## What - `local_agent/worker_farm/dashboard/` — `server.py` (system Python + `ThreadingHTTPServer`), `collect.py` (poll helpers), `index.html` (dark ops UI), `Start-FarmDashboard.ps1`. - Binds **private LAN IPv4 only** (detect via `Get-NetIPAddress`; never `0.0.0.0`, loopback, `10.90.90.x`, or APIPA). Por…
+   # 2026-09-03n — farm status dashboard (LAN :8765) Stdlib-only local farm monitoring dashboard on WORKSTATION. ## What - `local_agent/worker_farm/dashboard/` — `server.py` (system Python + `ThreadingHTTPServer`), `collect.py` (poll helpers), `index.html` (dark ops UI), `Start-FarmDashboard.ps1`. - Binds **private LAN IPv4 only** (detect via `Get-NetIPAddress`; never `0.0.0.0`, loopback, `10.90.90.x`, or APIPA). Por…
 
 ---
 
@@ -968,7 +968,7 @@ not only whether the gold chunk id is in top-5.
 3. `docs/RUNBOOK.md:1`  
    match_by=lexical score=19.0123  
    ## 0. Is this the workstation, or the farm?  
-   (LAN IP tonight: `192.168.50.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
+   (LAN IP tonight: `192.168.1.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
 
 4. `docs/ARCHITECTURE.md:3`  
    match_by=lexical score=18.8906  
@@ -1029,7 +1029,7 @@ not only whether the gold chunk id is in top-5.
 2. `docs/RUNBOOK.md:1`  
    match_by=lexical score=23.8555  
    ## 0. Is this the workstation, or the farm?  
-   (LAN IP tonight: `192.168.50.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
+   (LAN IP tonight: `192.168.1.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
 
 3. `CHANGELOG/2026-09-02t_farm_health.md:0`  
    match_by=lexical score=22.64  
@@ -1051,7 +1051,7 @@ not only whether the gold chunk id is in top-5.
 1. `docs/RUNBOOK.md:1`  
    match_by=both score=0.0325  
    ## 0. Is this the workstation, or the farm?  
-   (LAN IP tonight: `192.168.50.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
+   (LAN IP tonight: `192.168.1.8`.) 3. From that Mac shell, ping/TCP the hub yourself (`10.90.90.1:6379`). 4. Only if LAN SSH also fails is the Mac actually down. Otherwise keep going — the farm process may be fine and the tunnel/path is the bug. Trap: the workstation's own connection flaking looks identical to "Redis is down" or "no workers" in `farm_health`. --- ## 1. Connectivity is not task availability `farm_heal…
 
 2. `docs/RUNBOOK.md:2`  
    match_by=both score=0.032  

@@ -7,7 +7,7 @@ Does not submit Celery jobs and does not reimplement Redis/Celery probes.
 
 Bind default: 127.0.0.1 (matches Redis/relay discipline). Opt in to LAN
 or the WireGuard hub with FARM_DASHBOARD_HOST, e.g.
-  $env:FARM_DASHBOARD_HOST = '192.168.50.208'
+  $env:FARM_DASHBOARD_HOST = '192.168.1.208'
   $env:FARM_DASHBOARD_HOST = '10.90.90.1'
 Never 0.0.0.0. Also FARM_DASHBOARD_PORT.
 #>

@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE))
 import router
 
 
-TIERS = [{"label": "caption", "model": "qwen25-vl-nsfw-caption:v4-q4_k_m",
+TIERS = [{"label": "caption", "model": "qwen25-vl-caption:v4-q4_k_m",
           "vram_need_mb": 8000}]
 
 

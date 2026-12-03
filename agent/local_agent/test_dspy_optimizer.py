@@ -45,7 +45,7 @@ C016_LAST = (
 
 PASSING_VLM = {
     "status": "pass",
-    "model": "qwen25-vl-nsfw-caption:v4-q4_k_m",
+    "model": "qwen25-vl-caption:v4-q4_k_m",
     "runtime": "llama.cpp",
     "reasons": [],
     "verdict": {
@@ -66,7 +66,7 @@ PASSING_VLM = {
 
 FAILING_VLM = {
     "status": "fail",
-    "model": "qwen25-vl-nsfw-caption:v4-q4_k_m",
+    "model": "qwen25-vl-caption:v4-q4_k_m",
     "runtime": "llama.cpp",
     "reasons": ["semantic check failed: no_forbidden_equipment"],
     "verdict": {
@@ -241,7 +241,7 @@ class DspyOptimizerMetricTests(unittest.TestCase):
         self.assertEqual(bad["status"], "fail")
         good = semantic_verdict_from_caption(
             caption, C016_LAST,
-            model="qwen25-vl-nsfw-caption:v4-q4_k_m", runtime="llama.cpp",
+            model="qwen25-vl-caption:v4-q4_k_m", runtime="llama.cpp",
         )
         self.assertEqual(good["status"], "pass")
 

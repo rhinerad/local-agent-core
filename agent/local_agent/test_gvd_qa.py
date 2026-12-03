@@ -20,7 +20,7 @@ from gvd_qa.vram_phases import PHASE_FLUSH, PHASE_GENERATE, run_phase
 
 
 def _fake_vlm_parser(caption, prompt, *, model, runtime):
-    if model != "qwen25-vl-nsfw-caption:v4-q4_k_m" or runtime != "llama.cpp":
+    if model != "qwen25-vl-caption:v4-q4_k_m" or runtime != "llama.cpp":
         return {"status": "fail", "scores": None, "reasons": ["wrong runtime"]}
     return {
         "status": "pass",

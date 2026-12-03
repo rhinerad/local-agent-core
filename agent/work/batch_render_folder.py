@@ -92,7 +92,7 @@ MIN_MP       = 0.4
 MP_DROP      = 0.1
 DEFAULT_DUR  = 8.0
 
-COMFY_ROOT   = Path(r"A:\Users\rhine\ComfyUI-Installs\Rockernow\ComfyUI")
+COMFY_ROOT   = Path(r"C:\Users\you\ComfyUI-Installs\Rockernow\ComfyUI")
 COMFY_PYTHON = COMFY_ROOT / ".venv" / "Scripts" / "python.exe"
 API          = "http://127.0.0.1:8188"
 

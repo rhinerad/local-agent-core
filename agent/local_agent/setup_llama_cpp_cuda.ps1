@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
-$Root = 'A:\Users\rhine\ComfyUI-Shared\runtimes\llama.cpp-cuda'
+$Root = 'C:\Users\you\ComfyUI-Shared\runtimes\llama.cpp-cuda'
 $Zip = Join-Path $Root 'llama-b10516-bin-win-cuda-12.4-x64.zip'
 $CudaZip = Join-Path $Root 'cudart-llama-bin-win-cuda-12.4-x64.zip'
 $Url = 'https://github.com/ggml-org/llama.cpp/releases/download/b10516/llama-b10516-bin-win-cuda-12.4-x64.zip'

@@ -1,13 +1,41 @@
 # local-agent-core
 
-I run a local AI assistant on my own Windows PC: a chat agent that calls
-tools, works with files, and shares one GPU with image and video generation.
-This repo has two parts:
+**A private AI assistant that runs on my own PC, and the safety rules that keep it in line.**
 
-| Folder | What it is |
-|---|---|
-| [`src/local_agent_core/`](src/local_agent_core/) | The security and control parts of the agent, rewritten as small standalone Python modules. Paths, hosts and secrets are environment variables, test data is synthetic, and all 89 tests pass on any OS |
-| [`agent/`](agent/) | The full agent as it runs on my PC today: router, tools, GUI server, memory, worker farm, phone bridge, model gateway, and about 2,000 unit tests. Windows-first, with default paths for my machine |
+## In plain English
+
+**The situation.** An AI assistant that can open files, run code and use the graphics card is useful, and
+risky: one bad instruction hidden in a web page or a document could make it delete files or leak data. I
+wanted one that runs entirely on my own computer (no cloud) and can't do anything I haven't allowed.
+
+**The approach.** The model never gets direct access to anything. Every action goes through small, boring
+pieces of code that check it first: a fixed list of allowed tools, a fence around one work folder, a sign-off
+from me before it edits a file or loads a model onto the GPU, a sandbox for code it writes, and a log of
+everything it did.
+
+**The result.** The agent runs on one Windows PC with a single RTX 5080, sharing the
+card with image and video generation. The safety pieces are in `src/` as standalone modules with 89 tests that
+pass on any OS. The full agent in `agent/` has about 2,000 more.
+
+**Where the tuning numbers are.** This repo is about control, not accuracy. For before-and-after scores from
+prompt tuning (DSPy GEPA) and fine-tuning (LoRA), see the three demos:
+[email triage](https://github.com/rhinerad/ai-email-triage-demo),
+[invoice extraction](https://github.com/rhinerad/ai-document-extractor-demo) and
+[SOC tickets](https://github.com/rhinerad/soc-ticket-assistant), plus [HomeSOC](https://github.com/rhinerad/Home-SOC-).
+
+```mermaid
+flowchart LR
+    U[Me: desktop app<br/>or phone] --> G{Safety gates}
+    G -->|paired device?<br/>allowed tool?| L[Agent loop<br/>capped number of steps]
+    L --> R[Router picks a model<br/>GPU or CPU]
+    R --> M[(Local models<br/>Ollama)]
+    L --> T[Allowlisted tools]
+    T --> F[Files: one<br/>workspace only]
+    T --> S[Sandbox for<br/>code it writes]
+    T --> C[ComfyUI image<br/>and video]
+    T -.needs my OK.-> E[File edits and<br/>GPU model loads]
+    L --> A[(Audit log<br/>no raw content)]
+```
 
 ## Where these modules sit
 
@@ -22,6 +50,10 @@ are the tool step, `gpu_gate` and `preflight` are the GPU permission check,
 ![Local agent harness](docs/visuals/local-agent-harness.png)
 
 ## The full agent (`agent/`)
+
+![A 27-second tour of the agent's desktop app: the GPU permission and outside-action gates, handing the GPU back to video renders, and a request typed in. Nothing was sent during the recording.](docs/visuals/local-agent-gui-tour.gif)
+
+*The desktop app (`agent/local_agent/server.py` and `static/index.html`), recorded on my PC. No request was sent, so nothing ran. Chat history is blurred, and so is the model menu. The captions were added for the recording.*
 
 | Area | Where |
 |---|---|
@@ -41,8 +73,6 @@ one retrieval test indexes).
 Left out on purpose: chat history, uploads, the agent's memory of me, logs,
 the phone bridge's keys, and my model-editing experiments.
 
-The working tree with the video pipelines and the full history is in
-[LocalAIproject](https://github.com/rhinerad/LocalAIproject).
 The home security lab these modules run inside, with its AI alert assistant
 and sandboxed change pipeline, is in [Home-SOC-](https://github.com/rhinerad/Home-SOC-).
 

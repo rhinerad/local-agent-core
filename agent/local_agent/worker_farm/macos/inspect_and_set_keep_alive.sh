@@ -20,7 +20,7 @@ if [ "${1:-}" != "apply" ]; then
   exit 0
 fi
 
-SRC="${2:-/Users/rhineduran/worker_farm/local_agent/worker_farm/macos/com.local-agent.ollama.plist}"
+SRC="${2:-/Users/youduran/worker_farm/local_agent/worker_farm/macos/com.local-agent.ollama.plist}"
 if [ ! -f "$SRC" ]; then
   echo "missing $SRC" >&2
   exit 1

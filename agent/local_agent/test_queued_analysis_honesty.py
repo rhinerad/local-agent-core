@@ -53,10 +53,10 @@ class _Route:
                 "gpu_busy": self.gpu_busy, "detail": self.detail}
 
 
-_VIDEO_PATH = (r"A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2"
+_VIDEO_PATH = (r"C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2"
                r"\COMFYUI_STORY_HANDOFF_2026-08-09\local_agent\uploads"
                r"\dc4323b0bbee9c02_joss-miss-and-bja-pov-sulbas3d_1080p.mp4")
-_IMAGE_PATH = (r"A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2"
+_IMAGE_PATH = (r"C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2"
                r"\COMFYUI_STORY_HANDOFF_2026-08-09\local_agent\uploads"
                r"\68df742585ca907e_5b0e03cb1ee24a14b5d5e259d8bce550-1200688d4edb9c5f.png")
 _IMAGE_NAME = "5b0e03cb1ee24a14b5d5e259d8bce550-1200688d4edb9c5f.png"

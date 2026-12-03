@@ -117,7 +117,7 @@ CHATS_ROOT = (HERE / "chats").resolve()
 # Shared Rockernow output (comfy_generate / comfy_job_status). Same default as
 # mcp_client.COMFYUI_PATH. Never Equal Shares.
 _SHARED_COMFY_ROOT = Path(os.environ.get(
-    "EQUAL_SHARES_COMFYUI_PATH", r"A:\Users\rhine\ComfyUI-Shared"))
+    "EQUAL_SHARES_COMFYUI_PATH", r"C:\Users\you\ComfyUI-Shared"))
 SHARED_OUTPUT_ROOT = (_SHARED_COMFY_ROOT / "output").resolve()
 SHARED_INPUT_ROOT = (_SHARED_COMFY_ROOT / "input").resolve()
 # start_current_chat_render jobs (chat_render_jobs.JOBS). Only the finished

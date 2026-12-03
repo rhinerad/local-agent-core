@@ -16,7 +16,7 @@ clear "model not installed" until the downloads land. **No downloads in this
 prompt.** When the models arrive nothing needs rewiring — the tools start working.
 
 ```
-A:\Users\rhine\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
+C:\Users\you\Documents\Codex\2026-08-07\referenced-chatgpt-conversation-this-is-an-2\COMFYUI_STORY_HANDOFF_2026-08-09
 ```
 
 ## The principle
